@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Nuestra Historia 💖</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  background:#0b0033;
+  color:white;
+}
+
+/* Fondo animado */
+.star,.heart{
+  position:absolute;
+  opacity:.8;
+  animation:fall linear infinite;
+}
+.star{font-size:12px}
+.heart{font-size:18px;color:#ff6fae}
+@keyframes fall{
+  from{transform:translateY(-10vh)}
+  to{transform:translateY(110vh)}
+}
+
+/* Contenedor */
+#game{
+  width:100vw;
+  height:100vh;
+  padding:15px;
+  position:relative;
+}
+
+/* Pantallas */
+#story,#videoScreen,#final{text-align:center}
+#videoScreen,#gameArea,#final{display:none}
+
+/* Personajes */
+#characters{
+  display:flex;
+  justify-content:space-around;
+  margin:15px 0;
+}
+.char img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #ff6fae;
+}
+
+/* Video */
+video{
+  width:100%;
+  max-height:60vh;
+  border-radius:20px;
+  border:3px solid #ff6fae;
+}
+
+/* Juego */
+#gameArea{
+  position:relative;
+  height:45vh;
+  background:rgba(255,255,255,.2);
+  border-radius:20px;
+  overflow:hidden;
+  touch-action:none;
+}
+
+/* HUD */
+#hud{
+  position:absolute;
+  top:8px;
+  left:10px;
+  right:10px;
+  display:flex;
+  justify-content:space-between;
+}
+#loveBar{
+  width:140px;
+  height:12px;
+  background:rgba(255,255,255,.3);
+  border-radius:10px;
+  overflow:hidden;
+}
+#loveFill{
+  height:100%;
+  width:0%;
+  background:#ff4f9a;
+  transition:.3s;
+}
+
+/* Player */
+#player{
+  position:absolute;
+  bottom:10px;
+  left:45%;
+  font-size:36px;
+  cursor:grab;
+}
+.item{
+  position:absolute;
+  top:0;
+  font-size:26px;
+}
+
+/* Botones */
+button{
+  width:100%;
+  padding:14px;
+  margin:6px 0;
+  border:none;
+  border-radius:18px;
+  background:#ff4f9a;
+  color:white;
+  font-size:20px;
+}
+
+/* Final */
+#final img{
+  width:180px;
+  border-radius:20px;
+  border:3px solid #ff6fae;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+img,video{
+  max-width:100%;
+  height:auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MÚSICA -->
+<audio id="bgMusic" loop>
+  <source src="audi.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+/* Fondo animado */
+for(let i=0;i<40;i++){
+  const d=document.createElement("div");
+  d.className=Math.random()>.5?"star":"heart";
+  d.innerText=Math.random()>.5?"✨":"✨";
+  d.style.left=Math.random()*100+"vw";
+  d.style.animationDuration=5+Math.random()*7+"s";
+  document.body.appendChild(d);
+}
+</script>
+
+<div id="game">
+
+<!-- 💖 PANTALLA 1 -->
+<div id="story">
+  <p>✨ Dos corazones destinados a encontrarse ✨</p>
+
+  <p style="font-size:18px;font-style:italic;color:#ffd1e8;">
+    Desde que llegaste a mi vida, todo tiene más sentido 💖
+  </p>
+
+  <div id="characters">
+    <div class="char">
+      <img src="ima03.jpg">
+      <p>💕</p>
+    </div>
+    <div class="char">
+      <img src="ima02.jpg">
+      <p>💖</p>
+    </div>
+  </div>
+
+  <button onclick="showVideo()">Continuar 💖</button>
+</div>
+
+<!-- 🎥 PANTALLA 2 -->
+<div id="videoScreen">
+  <h3>Un recuerdo especial 💞</h3>
+  <video controls>
+    <source src="des.mp4" type="video/mp4">
+  </video>
+  <button onclick="startGame()">Jugar 🎮</button>
+</div>
+
+<!-- 🎮 PANTALLA 3 -->
+<div id="gameArea">
+  <div id="hud">
+    <span id="lives">❤️❤️❤️</span>
+    <div id="loveBar"><div id="loveFill"></div></div>
+  </div>
+  <div id="player">💑</div>
+</div>
+
+<!-- 💍 FINAL -->
+<div id="final">
+  <h2>💖 Para David 💖</h2>
+
+  <img src="ima01.jpg" onclick="secret()">
+
+  <p style="font-size:20px;color:#ffd1e8;">
+    “Entre todas las casualidades de la vida,  
+    tú fuiste la más bonita.” 💞
+  </p>
+
+  <p>💍 ¿Quieres seguir escribiendo esta historia conmigo?</p>
+  <button onclick="sayYes()">Sí 💖</button>
+  <button onclick="sayNo()">No 😅</button>
+
+  <button onclick="location.reload()">Volver a jugar 💌</button>
+</div>
+
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+music.volume=0.4;
+
+const story=document.getElementById("story");
+const videoScreen=document.getElementById("videoScreen");
+const gameArea=document.getElementById("gameArea");
+const final=document.getElementById("final");
+const player=document.getElementById("player");
+const loveFill=document.getElementById("loveFill");
+const livesSpan=document.getElementById("lives");
+
+let x=gameArea.clientWidth*0.45;
+let love=0,lives=3;
+
+function showVideo(){
+  music.play();
+  story.style.display="none";
+  videoScreen.style.display="block";
+}
+function startGame(){
+  videoScreen.style.display="none";
+  gameArea.style.display="block";
+}
+
+/* 💖 SPAWN DE CORAZONES */
+function spawn(){
+  if(final.style.display==="block")return;
+  const item=document.createElement("div");
+  item.className="item";
+  item.innerText=Math.random()>.25?"💖":"💔";
+  item.style.left=Math.random()*(gameArea.clientWidth-30)+"px";
+  gameArea.appendChild(item);
+
+  let y=0;
+  const fall=setInterval(()=>{
+    y+=3;
+    item.style.top=y+"px";
+
+    const a=item.getBoundingClientRect();
+    const b=player.getBoundingClientRect();
+
+    if(a.bottom>b.top && a.left<b.right && a.right>b.left){
+      item.remove();
+      clearInterval(fall);
+      navigator.vibrate?.(120);
+
+      if(item.innerText==="💖"){
+        love++;
+        loveFill.style.width=(love*10)+"%";
+        if(love>=10)endGame();
+      }else{
+        lives--;
+        livesSpan.innerText="❤️".repeat(lives);
+        if(lives<=0){
+          alert("El amor siempre merece otro intento 💌");
+          location.reload();
+        }
+      }
+    }
+    if(y>gameArea.clientHeight){
+      item.remove();
+      clearInterval(fall);
+    }
+  },30);
+}
+setInterval(spawn,900);
+
+/* ✋ CONTROL CON DEDO / MOUSE */
+let dragging=false;
+let offsetX=0;
+
+player.addEventListener("touchstart",e=>{
+  dragging=true;
+  offsetX=e.touches[0].clientX-player.offsetLeft;
+});
+player.addEventListener("touchmove",e=>{
+  if(!dragging)return;
+  movePlayer(e.touches[0].clientX-offsetX);
+});
+player.addEventListener("touchend",()=>dragging=false);
+
+player.addEventListener("mousedown",e=>{
+  dragging=true;
+  offsetX=e.clientX-player.offsetLeft;
+});
+document.addEventListener("mousemove",e=>{
+  if(!dragging)return;
+  movePlayer(e.clientX-offsetX);
+});
+document.addEventListener("mouseup",()=>dragging=false);
+
+function movePlayer(newX){
+  const min=0;
+  const max=gameArea.clientWidth-player.offsetWidth;
+  x=Math.max(min,Math.min(max,newX));
+  player.style.left=x+"px";
+}
+
+function endGame(){
+  gameArea.style.display="none";
+  final.style.display="block";
+}
+
+function sayYes(){alert("Sabía que dirías que sí 💖✨ Te amo");}
+function sayNo(){alert("Igual me quedo contigo 😏💞");}
+function secret(){
+  alert("Este mensaje es solo para ti 💌 Gracias por existir en mi vida 😏💖");
+}
+</script>
+
+</body>
+</html>
